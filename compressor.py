@@ -3,8 +3,8 @@ import torch.nn as nn
 import pytorch_ssim
 from utils import *
 from ssim import *
-import torchvision  # Added import
-import matplotlib.pyplot as plt # Added import for plotting
+import torchvision  
+import matplotlib.pyplot as plt 
 
 def compressor(generator, save_path, mode,  image, iterations=1000):
     PATH = f"{save_path}/{mode}"
@@ -14,9 +14,7 @@ def compressor(generator, save_path, mode,  image, iterations=1000):
     latent_vector = nn.Parameter(latent_vector)
 
     optimizer = torch.optim.SGD([latent_vector], lr=10, momentum=0.9)
-    # scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-    #    optimizer,
-    #)
+    
     # Use SSIM as loss function
     loss_fn = SSIM()
 
@@ -29,8 +27,6 @@ def compressor(generator, save_path, mode,  image, iterations=1000):
     for iteration in range(iterations+1):
         optimizer.zero_grad()
         output = generator(latent_vector)
-        
-        # Resize the 512x512 generated image to 128x128 to match the input
         output_resized = resize(output)
         
         # Calculate loss between the resized output and the 128x128 input image

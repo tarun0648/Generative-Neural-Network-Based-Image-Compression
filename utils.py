@@ -13,6 +13,5 @@ def save_image(image, path, folder, name=""):
     # Rescale the image to [0, 1]
     image = (image - image.min()) / (image.max() - image.min())
     plt.imshow(image)
-#    plt.show()
     # Add iterations
     plt.imsave(f"{PATH}/image_{name}.png", image)

@@ -10,7 +10,6 @@ def k_means_compression(image_path, k=4, save_path=None):
     rows = image.shape[0]
     cols = image.shape[1]
     d = image.shape[2]
-    # print(image.shape)
 
     #Flatten the image
     image = image.reshape(rows*cols, d)
@@ -28,8 +27,6 @@ def k_means_compression(image_path, k=4, save_path=None):
 
     #Save and display output image
     io.imsave(save_path, compressed_image)
-    # io.imshow(compressed_image)
-    # io.show()
 
 if __name__ == '__main__':
     image = io.imread('test.png')

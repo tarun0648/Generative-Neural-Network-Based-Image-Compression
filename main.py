@@ -1,4 +1,4 @@
-#from celebA import celebA
+# main.py
 import torchvision
 from utils import *
 from compressor import *
@@ -33,8 +33,6 @@ gpu = True if torch.cuda.is_available() else False
 model = torch.hub.load(
     "facebookresearch/pytorch_GAN_zoo:hub", "PGAN", model_name="celebAHQ-512", pretrained=True, useGPU=gpu
 ).netG
-# noise = torch.randn(1, 512)
-# noise_image = model(noise)
 for param in model.parameters():
     param.requires_grad = False
 
@@ -48,14 +46,9 @@ convert = torchvision.transforms.Compose([
 image = convert(image)
 latent_vector = image.unsqueeze(0)
 save_image(latent_vector, answers['save_path'], "original")
-# o_img = noise_image.clone().detach().cpu()
-# save_image(o_img, answers['save_path'], "original")
 compressed_image_vector = compressor(
     model, answers['save_path'], "GAN", latent_vector)
 torch.save(compressed_image_vector, f"{answers['save_path']}/SSIM.pt")
-# compressed_noise_vector = compressor(
-#     model, answers['save_path'], "GAN", noise)
-# torch.save(compressed_noise_vector, f"{answers['save_path']}/SSIM.pt")
 
 analysis(path+"/original/image_.png", compressed_folder=path+"/compressed/",
          output_folder=path + '/analysis/', GAN_folder=path + '/GAN/')

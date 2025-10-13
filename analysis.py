@@ -31,23 +31,22 @@ def analysis(og_path, compressed_folder=None, GAN_folder=None, output_folder=Non
     image_k_means_path = compressed_folder + '/k_means.png'
     image_k_means = io.imread(image_k_means_path)
     with open(image_k_means_path, 'rb') as f:
-        size_k_means = len(bz2.compress(f.read())) # Change this line
+        size_k_means = len(bz2.compress(f.read())) 
 
     # image_jpeg_10
     image_jpeg_10_path = compressed_folder + '/jpeg_10.jpeg'
     image_jpeg_10 = io.imread(image_jpeg_10_path)
     with open(image_jpeg_10_path, 'rb') as f:
-        size_jpeg_10 = len(bz2.compress(f.read())) # Change this line
+        size_jpeg_10 = len(bz2.compress(f.read())) 
 
     # image_jpeg_1
     image_jpeg_1_path = compressed_folder + '/jpeg_1.jpeg'
     image_jpeg_1 = io.imread(image_jpeg_1_path)
     with open(image_jpeg_1_path, 'rb') as f:
-        size_jpeg_1 = len(bz2.compress(f.read())) # Change this line
+        size_jpeg_1 = len(bz2.compress(f.read())) 
     # GAN_image
     image_GAN_path = GAN_folder + '/' + os.listdir(GAN_folder)[-1]
     image_GAN = io.imread(image_GAN_path)
-    # Add this line to resize the GAN image to match the original
     image_GAN = cv2.resize(image_GAN, (128, 128))
 
     latent_vector_path = GAN_folder + '/../' + 'SSIM.pt'
@@ -88,6 +87,6 @@ def get_compressed_latent_size(latent_vector_path):
     return len(compressed_data)
 
 if __name__ == "__main__":
-    path = "/home/aryan/sem-5/smai/project/57/check"
+    path = "/home/TARUN/sem-5/smai/project/57/check"
     analysis(path+'/original/image_.png', compressed_folder=path +
              '/compressed/', GAN_folder=path + '/GAN/', output_folder=path + '/analysis/')

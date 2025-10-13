@@ -58,7 +58,7 @@ You will need Python 3.x and `pip` installed. The project relies on several Pyth
 
 1.  **Clone the repository:**
     ```sh
-    git clone [https://github.com/your-username/Generative-Neural-Network-Based-Image-Compression.git](https://github.com/your-username/Generative-Neural-Network-Based-Image-Compression.git)
+    git clone [https://github.com/tarun0648/Generative-Neural-Network-Based-Image-Compression](https://github.com/tarun0648/Generative-Neural-Network-Based-Image-Compression)
     cd Generative-Neural-Network-Based-Image-Compression
     ```
 
@@ -128,5 +128,3 @@ Here is an overview of the key files in the project:
 ## 📊 Results
 
 The results demonstrate that the GAN-based approach achieves a significantly higher compression ratio (lower BPP) while maintaining a better perceptual quality (higher SSIM) compared to extreme JPEG compression (e.g., JPEG 1%) and K-Means.
-
-
