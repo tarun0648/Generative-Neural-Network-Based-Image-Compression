@@ -42,7 +42,7 @@ image = Image.open(answers['image'])
 image = image.convert("RGB")
 # Add a resize step to match the GAN's output size
 convert = torchvision.transforms.Compose([
-    torchvision.transforms.Resize((512, 512)),
+    torchvision.transforms.Resize((128, 128)),
     torchvision.transforms.ToTensor()
 ])
 image = convert(image)
