@@ -13,7 +13,7 @@ def compressor(generator, save_path, mode,  image, iterations=1000):
     latent_vector = torch.randn(1, 512, device=device)
     latent_vector = nn.Parameter(latent_vector)
 
-    optimizer = torch.optim.SGD([latent_vector], lr=10, momentum=0.9)
+    optimizer = torch.optim.SGD([latent_vector], lr=0.1, momentum=0.9)
     
     # Use SSIM as loss function
     loss_fn = SSIM()
